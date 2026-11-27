@@ -1,0 +1,7 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+# generated test projects and fleet data
+data/
+run/

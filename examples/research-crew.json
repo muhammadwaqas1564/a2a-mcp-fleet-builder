@@ -1,0 +1,49 @@
+{
+  "name": "research-crew",
+  "description": "A researcher gathers facts with tools, a writer turns them into a brief, and an editor reviews it.",
+  "objective": "Produce an accurate, well-sourced one-page brief on the user's topic.",
+  "workers": [
+    {
+      "id": "researcher",
+      "name": "Researcher",
+      "role": "Find 3-5 relevant, reliable facts about the topic using the search and fetch tools, note the source id of each fact, and save a short note of your findings.",
+      "skill": {
+        "id": "research",
+        "name": "Research a topic"
+      },
+      "tools": [
+        "search",
+        "fetch",
+        "save_note"
+      ]
+    },
+    {
+      "id": "writer",
+      "name": "Writer",
+      "role": "Write a clear one-page brief from the researcher's facts: a one-line summary, then 3-5 bullet points, each citing its source id. Do not add facts that are not in the research.",
+      "skill": {
+        "id": "write_brief",
+        "name": "Write a brief"
+      }
+    },
+    {
+      "id": "editor",
+      "name": "Editor",
+      "role": "Check the brief against the research: every claim must be supported and cited, and the summary must match the bullets.",
+      "skill": {
+        "id": "review_brief",
+        "name": "Review a brief"
+      }
+    }
+  ],
+  "pipeline": [
+    "researcher",
+    "writer",
+    "editor"
+  ],
+  "review": {
+    "reviewer": "editor",
+    "reviser": "writer",
+    "max_rounds": 2
+  }
+}

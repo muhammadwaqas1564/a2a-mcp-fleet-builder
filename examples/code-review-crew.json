@@ -1,0 +1,55 @@
+{
+  "name": "code-review-crew",
+  "description": "A reader explores a code folder through the MCP filesystem server, a reviewer finds bugs, and a summarizer writes the review.",
+  "objective": "Give the developer a prioritized code review of the requested files.",
+  "workers": [
+    {
+      "id": "reader",
+      "name": "Code Reader",
+      "role": "List the folder and read the files relevant to the request; report their structure and the parts worth reviewing, quoting short code excerpts with file names.",
+      "skill": {
+        "id": "read_code",
+        "name": "Read code"
+      },
+      "tools": [
+        "list_directory",
+        "read_text_file"
+      ]
+    },
+    {
+      "id": "bug_hunter",
+      "name": "Bug Hunter",
+      "role": "From the reader's excerpts, find real bugs, security issues and risky patterns. For each: file, why it is a problem, and a concrete fix.",
+      "skill": {
+        "id": "find_bugs",
+        "name": "Find bugs"
+      }
+    },
+    {
+      "id": "summarizer",
+      "name": "Summarizer",
+      "role": "Write the final review: verdict, issues ranked by severity with fixes, and one strength of the code.",
+      "skill": {
+        "id": "write_review",
+        "name": "Write the review"
+      }
+    }
+  ],
+  "pipeline": [
+    "reader",
+    "bug_hunter",
+    "summarizer"
+  ],
+  "mcp_servers": [
+    {
+      "name": "files",
+      "transport": "stdio",
+      "command": [
+        "npx",
+        "-y",
+        "@modelcontextprotocol/server-filesystem",
+        "."
+      ]
+    }
+  ]
+}

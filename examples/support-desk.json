@@ -1,0 +1,50 @@
+{
+  "name": "support-desk",
+  "description": "A triager classifies a customer ticket, a responder drafts the reply from the knowledge base, and a QA agent checks tone and accuracy.",
+  "objective": "Send the customer a correct, polite, ready-to-send reply to their ticket.",
+  "workers": [
+    {
+      "id": "triager",
+      "name": "Triager",
+      "role": "Classify the ticket (billing, technical, account, other), rate urgency (low/medium/high) and list the customer's actual questions.",
+      "skill": {
+        "id": "triage_ticket",
+        "name": "Triage a ticket"
+      },
+      "tools": [
+        "kb_search"
+      ]
+    },
+    {
+      "id": "responder",
+      "name": "Responder",
+      "role": "Draft a reply that answers every question from the triage, using knowledge-base articles found with kb_search. Friendly, concise, no promises the policy does not allow.",
+      "skill": {
+        "id": "draft_reply",
+        "name": "Draft a reply"
+      },
+      "tools": [
+        "kb_search"
+      ]
+    },
+    {
+      "id": "qa",
+      "name": "QA Reviewer",
+      "role": "Check the draft: answers every question, matches the knowledge base, polite tone, no internal information leaked.",
+      "skill": {
+        "id": "qa_reply",
+        "name": "Quality-check a reply"
+      }
+    }
+  ],
+  "pipeline": [
+    "triager",
+    "responder",
+    "qa"
+  ],
+  "review": {
+    "reviewer": "qa",
+    "reviser": "responder",
+    "max_rounds": 2
+  }
+}
